@@ -1,0 +1,96 @@
+# ============================================
+# Textile Defect Detection - Configuration
+# ============================================
+# Raspberry Pi 4 64-bit
+# Model: Final.pt from https://github.com/ZiiZ00/YO.git
+# ============================================
+
+# Model Configuration
+model:
+  path: "models/Final.pt"
+  confidence_threshold: 0.70    # 70% default - defects below this won't trigger buzzer
+  iou_threshold: 0.45           # IoU threshold for NMS
+  max_detections: 100           # Maximum detections per frame
+  device: "cpu"                 # Use 'cpu' for Raspberry Pi
+
+# Camera Configuration
+camera:
+  source: "picamera"            # 'picamera' or 'usb' or device number
+  width: 640
+  height: 480
+  fps: 30
+  rotation: 0                   # 0, 90, 180, 270
+  flip_horizontal: false
+  flip_vertical: false
+
+# Detection Settings
+detection:
+  classes: null                 # null = detect all classes, or list specific classes
+  min_box_area: 1000           # Minimum bounding box area in pixels
+  skip_frames: 0               # Skip every N frames (0 = process all)
+
+# Alert Configuration
+alerts:
+  enabled: true
+  min_confidence: 0.70         # Minimum confidence to trigger buzzer
+  cooldown_seconds: 0.5        # Debounce time between alerts
+  alert_classes: []            # Empty = all defect classes trigger alert
+  
+  # GPIO Buzzer Settings
+  gpio:
+    enabled: true
+    pin: 17                    # GPIO17 (BCM numbering)
+
+# LCD Display Configuration
+lcd:
+  enabled: true
+  address: 0x27                # I2C address (0x27 or 0x3F)
+  cols: 16                     # LCD columns
+  rows: 2                      # LCD rows
+  update_interval: 0.3         # Minimum seconds between LCD updates
+
+# Web Server Configuration
+server:
+  host: "0.0.0.0"              # Listen on all interfaces
+  port: 5000                   # Web server port
+  debug: false
+  threaded: true
+
+# Performance Optimization
+performance:
+  skip_frames: 0               # Process every Nth frame (0 = all frames)
+  resize_for_detection: true   # Resize frame before detection
+  detection_size: 640          # Detection input size (320 faster, 640 more accurate)
+  use_threading: true          # Use threading for camera capture
+  buffer_size: 4               # Camera buffer size
+
+# Output Configuration
+output:
+  save_images: false           # Save detection images
+  save_video: false            # Save detection video
+  output_dir: "output"         # Output directory
+  image_format: "jpg"
+  video_format: "mp4"
+  annotate_frames: true        # Draw boxes on saved images
+  show_fps: true               # Show FPS on display
+  show_timestamp: true         # Show timestamp on display
+
+# Logging Configuration
+logging:
+  level: "INFO"                # DEBUG, INFO, WARNING, ERROR
+  log_dir: "logs"
+  max_log_size_mb: 10
+  backup_count: 5
+  log_detections: true         # Log each detection to file
+
+# Textile Defect Classes
+# These are the defect types your model can detect
+# Update based on your trained model's classes
+defect_classes:
+  - defect
+  - hole
+  - stain
+  - tear
+  - contamination
+  - weaving_defect
+  - color_defect

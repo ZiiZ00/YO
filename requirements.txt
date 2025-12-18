@@ -1,0 +1,39 @@
+# ============================================
+# Textile Defect Detection System - Requirements
+# ============================================
+# For Raspberry Pi 4 64-bit
+# Install with: pip install -r requirements.txt
+# ============================================
+
+# YOLO Model (Ultralytics)
+ultralytics>=8.0.0
+
+# OpenCV for image processing
+opencv-python-headless>=4.5.0  # Headless version for Pi (no GUI dependencies)
+
+# Web framework
+flask>=2.0.0
+
+# Raspberry Pi specific libraries
+# Note: These only install properly on Raspberry Pi
+RPi.GPIO>=0.7.0          # GPIO control for buzzer
+gpiozero>=1.6.0          # Alternative GPIO library
+RPLCD>=1.3.0             # LCD display control
+smbus2>=0.4.0            # I2C communication
+
+# Pi Camera 2
+picamera2>=0.3.0
+
+# Core dependencies
+numpy>=1.21.0
+PyYAML>=6.0              # Configuration files
+
+# Optional: For ONNX runtime (faster inference on Pi)
+# Uncomment if you want to use ONNX model
+# onnxruntime>=1.12.0
+
+# Optional: For performance monitoring
+# psutil>=5.8.0
+
+# Optional: For logging
+# python-json-logger>=2.0.0

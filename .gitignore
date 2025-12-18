@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.log
+logs/
+output/
+*.jpg
+*.png
+*.mp4
+
+# Model files (large - download separately)
+# Uncomment if you don't want to track model files
+# models/*.pt
+# models/*.onnx
+
+# Virtual environments
+.venv/
+venv/
+
+# Byte-compiled files
+*.pyc
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Files with secrets
+Untitled-1.py

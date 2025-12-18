@@ -1,0 +1,22 @@
+# Raspberry Pi Defect Detection System - Requirements
+# ==================================================
+# Install with: pip install -r requirements_raspberry_pi.txt
+
+# YOLO Model
+ultralytics>=8.0.0
+
+# OpenCV for image processing
+opencv-python-headless>=4.5.0  # Use headless version for Pi
+
+# Raspberry Pi specific libraries
+# Note: Install on Raspberry Pi only
+RPi.GPIO>=0.7.0
+RPLCD>=1.3.0
+smbus2>=0.4.0  # I2C communication
+picamera2>=0.3.0  # Pi Camera 2
+
+# Performance optimization
+numpy>=1.21.0
+
+# Optional: For ONNX runtime optimization (faster inference on Pi)
+# onnxruntime>=1.12.0
